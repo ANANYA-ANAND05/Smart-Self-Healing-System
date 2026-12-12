@@ -16,5 +16,34 @@ pipeline {
                 echo 'Project files verified successfully!'
             }
         }
+
+        stage('Install Dependencies') {
+            steps {
+                dir('app') {
+                    bat 'npm install'
+                }
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t smart-self-healing-app:v1 ./app'
+            }
+        }
+
+        stage('Verify Docker Image') {
+            steps {
+                bat 'docker images smart-self-healing-app'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed. Check the console output.'
+        }
     }
 }
