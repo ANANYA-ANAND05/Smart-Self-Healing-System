@@ -49,6 +49,14 @@ pipeline {
                 echo 'Kubernetes connection verified!'
             }
         }
+        stage('Deploy to Kubernetes') {
+    steps {
+        bat 'kubectl apply -f kubernetes/deployment.yaml'
+        bat 'kubectl apply -f kubernetes/service.yaml'
+        bat 'kubectl rollout status deployment/self-healing-deployment'
+        echo 'Application deployed successfully!'
+    }
+}
     }
 
     post {
