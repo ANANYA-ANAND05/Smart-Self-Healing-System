@@ -37,11 +37,14 @@ pipeline {
             }
         }
         stage('Verify Kubernetes') {
-        steps {
-            bat 'kubectl get nodes'
-            echo 'Kubernetes connection verified!'
-        }
+    steps {
+        bat 'whoami'
+        bat 'echo USERPROFILE=%USERPROFILE%'
+        bat 'echo KUBECONFIG=%KUBECONFIG%'
+        bat 'where kubectl'
+        bat 'kubectl config current-context'
     }
+}
     }
 
     post {
