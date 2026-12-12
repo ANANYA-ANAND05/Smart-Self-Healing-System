@@ -1,6 +1,11 @@
 
+
 pipeline {
     agent any
+
+    environment {
+        KUBECONFIG = 'C:\\ProgramData\\Jenkins\\kubeconfig\\config'
+    }
 
     stages {
         stage('Checkout') {
@@ -36,15 +41,14 @@ pipeline {
                 bat 'docker images smart-self-healing-app'
             }
         }
+
         stage('Verify Kubernetes') {
-    steps {
-        bat 'whoami'
-        bat 'echo USERPROFILE=%USERPROFILE%'
-        bat 'echo KUBECONFIG=%KUBECONFIG%'
-        bat 'where kubectl'
-        bat 'kubectl config current-context'
-    }
-}
+            steps {
+                bat 'kubectl config current-context'
+                bat 'kubectl get nodes'
+                echo 'Kubernetes connection verified!'
+            }
+        }
     }
 
     post {
