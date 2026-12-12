@@ -36,6 +36,12 @@ pipeline {
                 bat 'docker images smart-self-healing-app'
             }
         }
+        stage('Verify Kubernetes') {
+        steps {
+            bat 'kubectl get nodes'
+            echo 'Kubernetes connection verified!'
+        }
+    }
     }
 
     post {
